@@ -1,0 +1,17 @@
+(library
+ (name heyvl_backend)
+ (public_name stanc.heyvl_backend)
+ (libraries
+  core
+  fmt
+  yojson
+  middle
+  stan_math_backend
+  stan_math_signatures
+  analysis_and_optimization)
+ (instrumentation
+  (backend bisect_ppx))
+ (private_modules context lower_expr lower_stmt)
+ (inline_tests)
+ (preprocess
+  (pps ppx_jane ppx_deriving.make)))
