@@ -89,6 +89,11 @@ let assign_loc location_num =
   if location_num = no_span_num then []
   else ["current_statement__" := Literal (string_of_int location_num)]
 
+let get_loc_span location_list location_num =
+  if location_num = no_span_num then None
+  else
+    Option.map ~f:Location_span.to_string (List.nth location_list location_num)
+
 let register_map_rect_functors namespace map_rect_calls =
   let register_functor (i, f) =
     Cpp.Preprocessor

@@ -10,8 +10,7 @@
   cpp_str
   lower_expr
   lower_stmt
-  lower_functions
-  numbering)
+  lower_functions)
  (inline_tests)
  (preprocess
   (pps ppx_jane ppx_deriving.make)))

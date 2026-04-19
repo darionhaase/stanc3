@@ -17,6 +17,7 @@ val prepare_prog :
 val no_span_num : Stmt.Numbered.Meta.t
 val gen_globals : ?printed_filename:string -> state_t -> Cpp.defn list
 val assign_loc : Stmt.Numbered.Meta.t -> Cpp.stmt list
+val get_loc_span : state_t -> Stmt.Numbered.Meta.t -> string option
 
 val register_map_rect_functors :
   string -> map_rect_registration_t -> Cpp.defn list
