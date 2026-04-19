@@ -178,6 +178,15 @@ module Options = struct
     let doc = "If set, output the generated C++ Stan model class to stdout." in
     Arg.(multi_flag "print-cpp" & info ~doc)
 
+  let target_backend =
+    let doc = "Target Backend ('cpp' for C++ or 'heyvl' for HeyVL)." in
+    Arg.(
+      value
+      & opt
+          (enum [("cpp", Driver.Flags.CPP); ("heyvl", Driver.Flags.HeyVL)])
+          Driver.Flags.CPP
+      & info ["target-backend"] ~doc ~docv:"TARGET_BACKEND")
+
   let standalone_functions =
     let doc =
       "If set, the generated C++ will only contain the code for the functions \
@@ -328,6 +337,18 @@ module Debug_Options = struct
       & info ["f"] ~doc ~docv:"SETTING" ~docs)
 end
 
+module HeyVL_Options = struct
+  (** Options that are HeyVL-backend specific *)
+
+  let heyvl_discretizations =
+    let doc =
+      "HeyVL backend: Set the number of intervals to use for discretization of \
+       continuous distributions." in
+    Arg.(
+      value & opt int 10
+      & info ["heyvl-discretizations"] ~doc ~docv:"HEYVL_DISCRETIZATIONS")
+end
+
 (** Flags common to all compiler drivers and those specific to the command line
 *)
 type compiler_flags =
@@ -381,6 +402,11 @@ module Conversion = struct
       ; debug_generate_inits
       ; debug_data_json }
 
+  let heyvl_settings : Driver.Flags.heyvl_settings Term.t =
+    let open HeyVL_Options in
+    let+ discretization_count = heyvl_discretizations in
+    Driver.Flags.{discretization_count}
+
   let flags : Driver.Flags.t Term.t =
     let open Options in
     let+ optimization_level
@@ -396,7 +422,9 @@ module Conversion = struct
     and+ warn_pedantic
     and+ warn_uninitialized
     and+ filename_in_msg
-    and+ debug_settings in
+    and+ debug_settings
+    and+ target_backend
+    and+ heyvl_settings in
     Driver.Flags.
       { optimization_level
       ; allow_undefined
@@ -414,7 +442,9 @@ module Conversion = struct
       ; warn_pedantic
       ; warn_uninitialized
       ; filename_in_msg
-      ; debug_settings }
+      ; debug_settings
+      ; target_backend
+      ; heyvl_settings }
 end
 
 (* The overarching command line. Either we're in one of the dump sub-commands,

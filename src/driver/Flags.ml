@@ -11,6 +11,8 @@ type t =
   ; version: bool
   ; auto_format: bool
   ; debug_settings: debug_settings
+  ; target_backend: target_backend
+  ; heyvl_settings: heyvl_settings
   ; line_length: int
   ; canonicalizer_settings: Frontend.Canonicalize.canonicalizer_settings
   ; warn_pedantic: bool
@@ -31,6 +33,8 @@ and debug_settings =
   ; debug_data_json: (string * string) option }
 
 and debug_options = Off | Basic | Pretty
+and target_backend = CPP | HeyVL
+and heyvl_settings = {discretization_count: int}
 
 let get_optimization_settings
     {optimization_level; debug_settings= {force_soa; _}; _} =
@@ -41,6 +45,10 @@ let get_optimization_settings
   | Some true -> {base_optims with optimize_soa= true}
   | Some false -> {base_optims with optimize_soa= false}
   | None -> base_optims
+
+let get_heyvl_settings {heyvl_settings= {discretization_count}; _} :
+    Heyvl_backend.Settings.heyvl_settings =
+  {discretization_count}
 
 let default =
   { optimization_level= Analysis_and_optimization.Optimize.O0
@@ -64,6 +72,8 @@ let default =
       ; debug_generate_data= false
       ; debug_generate_inits= false
       ; debug_data_json= None }
+  ; target_backend= CPP
+  ; heyvl_settings= {discretization_count= 10}
   ; line_length= 78
   ; canonicalizer_settings= Frontend.Canonicalize.none
   ; warn_pedantic= false
@@ -81,7 +91,8 @@ let set_backend_args_list flags =
   let stanc_args_to_print =
     flags |> List.filter ~f:sans_model_and_hpp_paths |> String.concat ~sep:" "
   in
-  Stan_math_backend.Lower_program.stanc_args_to_print := stanc_args_to_print
+  Stan_math_backend.Lower_program.stanc_args_to_print := stanc_args_to_print;
+  Heyvl_backend.Lower_program.stanc_args_to_print := stanc_args_to_print
 
 let remove_dotstan s =
   Option.first_some

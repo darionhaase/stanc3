@@ -1,6 +1,7 @@
 open Core
 open Frontend
 open Stan_math_backend
+open Heyvl_backend
 open Analysis_and_optimization
 open Middle
 
@@ -136,10 +137,21 @@ let stan2cpp model_name model (flags : Flags.t) (output : other_output -> unit)
             Fmt.(list string)
             (Memory_patterns.get_warnings ())));
   debug_output_mir output opt_mir flags.debug_settings.print_optimized_mir;
-  let cpp =
-    Lower_program.lower_program
-      ~standalone_functions:(flags.functions_only || flags.standalone_functions)
-      ?printed_filename:flags.filename_in_msg opt_mir in
-  if flags.debug_settings.print_lir then
-    output (DebugOutput (fmt_sexp [%sexp (cpp : Cpp.program)]));
-  Fmt.(to_to_string Cpp.Printing.pp_program) cpp
+  match flags.target_backend with
+  | CPP ->
+      let cpp =
+        Stan_math_backend.Lower_program.lower_program
+          ~standalone_functions:
+            (flags.functions_only || flags.standalone_functions)
+          ?printed_filename:flags.filename_in_msg opt_mir in
+      if flags.debug_settings.print_lir then
+        output (DebugOutput (fmt_sexp [%sexp (cpp : Cpp.program)]));
+      Fmt.(to_to_string Cpp.Printing.pp_program) cpp
+  | HeyVL ->
+      let heyvl =
+        Heyvl_backend.Lower_program.lower_program
+          (Flags.get_heyvl_settings flags)
+          opt_mir in
+      if flags.debug_settings.print_lir then
+        output (DebugOutput (fmt_sexp [%sexp (heyvl : HeyVL.program)]));
+      Fmt.(to_to_string HeyVL.Printing.pp_program) heyvl

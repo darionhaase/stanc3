@@ -15,6 +15,10 @@ type t =
   ; version: bool
   ; auto_format: bool
   ; debug_settings: debug_settings
+  ; target_backend: target_backend
+        (* ------------------------------- *)
+        (* flags specific for HeyVL backend *)
+  ; heyvl_settings: heyvl_settings
         (* ------------------------- *)
         (* flags for formatting mode *)
   ; line_length: int
@@ -42,11 +46,15 @@ and debug_settings =
   ; debug_data_json: (string * string) option }
 
 and debug_options = Off | Basic | Pretty
+and target_backend = CPP | HeyVL
+and heyvl_settings = {discretization_count: int}
 
 val default : t
 
 val get_optimization_settings :
   t -> Analysis_and_optimization.Optimize.optimization_settings
+
+val get_heyvl_settings : t -> Heyvl_backend.Settings.heyvl_settings
 
 val set_backend_args_list : string list -> unit
 (** This is a helper function to set the [model_compile_info] method of the

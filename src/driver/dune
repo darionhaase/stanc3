@@ -7,6 +7,7 @@
   frontend
   middle
   stan_math_backend
+  heyvl_backend
   analysis_and_optimization)
  (instrumentation
   (backend bisect_ppx))
