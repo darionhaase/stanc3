@@ -1,0 +1,16 @@
+domain __Stan__model__indexing_index_uni {
+
+	func __Stan__model__index_uni__T__int(n : Int) : __Stan__model__indexing_index_uni 
+}
+
+domain __Stan__model__indexing_rvalue {
+
+	// 1D array[] int
+	func __Stan__model__rvalue__T__array___int__index_uni(arr : []Int, idx : __Stan__model__indexing_index_uni) : Int
+	axiom __Stan__model__rvalue__T__array___int__index_uni_def forall arr: []Int, idx: UInt @trigger(__Stan__model__rvalue__T__array___int__index_uni(arr, __Stan__model__index_uni__T__int(idx))). __Stan__model__rvalue__T__array___int__index_uni(arr, __Stan__model__index_uni__T__int(idx)) == select(arr, idx)
+
+	// 2D array[,] int
+	func __Stan__model__rvalue__T__array____int__index_uni(arr : [][]Int, idx : __Stan__model__indexing_index_uni) : []Int
+	axiom __Stan__model__rvalue__T__array____int__index_uni_def forall arr: [][]Int, idx: UInt @trigger(__Stan__model__rvalue__T__array____int__index_uni(arr, __Stan__model__index_uni__T__int(idx))). __Stan__model__rvalue__T__array____int__index_uni(arr, __Stan__model__index_uni__T__int(idx)) == select(arr, idx)
+}
+

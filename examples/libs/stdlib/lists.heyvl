@@ -1,0 +1,14 @@
+domain __List__constants {
+
+	func __List_Int__Constant(length: UInt, val: Int) : []Int
+	axiom __List_Int__Constant_len forall length: UInt, val: Int. len(__List_Int__Constant(length, val)) == length
+	axiom __List_Int__Constant_select forall length: UInt, val: Int, idx: UInt. (idx < length) ==> (select(__List_Int__Constant(length, val), idx) == val)
+
+	func __List_List_Int__Constant(length: UInt, val: []Int) : [][]Int
+	axiom __List_List_Int__Constant_len forall length: UInt, val: []Int. len(__List_List_Int__Constant(length, val)) == length
+	axiom __List_List_Int__Constant_select forall length: UInt, val: []Int, idx: UInt. (idx < length) ==> (select(__List_List_Int__Constant(length, val), idx) == val)
+
+	func __List_List_List_Int__Constant(length: UInt, val: [][]Int) : [][][]Int
+	axiom __List_List_List_Int__Constant_len forall length: UInt, val: [][]Int. len(__List_List_List_Int__Constant(length, val)) == length
+	axiom __List_List_List_Int__Constant_select forall length: UInt, val: [][]Int, idx: UInt. (idx < length) ==> (select(__List_List_List_Int__Constant(length, val), idx) == val)
+}

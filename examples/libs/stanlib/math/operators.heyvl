@@ -1,0 +1,6 @@
+domain __Stan_math__operators {
+
+	func __Stan__math__logical_eq__T__int__int(l : Int, r : Int) : Bool = l == r
+	func __Stan__math__logical_gt__T__int__int(l : Int, r : Int) : Bool = l > r
+	func __Stan__math__logical_lt__T__int__int(l : Int, r : Int) : Bool = l < r
+}

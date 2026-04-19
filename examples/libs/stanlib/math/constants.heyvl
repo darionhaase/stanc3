@@ -1,0 +1,5 @@
+domain __Stan_math__constants {
+
+	// TODO: Actually define the constants!
+	func __Stan__math__NEG_LOG_SQRT_TWO_PI() : UReal 
+}

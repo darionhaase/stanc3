@@ -1,0 +1,51 @@
+// requires constants.heyvl 
+// TODO: Add validity checks of parameters
+
+
+domain __Stan_math__bernoulli {
+
+	// TODO: Define
+	func __Stan__math__bernoulli_lpmf__T__int__real(x : Int, N: Int, theta : Real) : Real
+
+ 
+}
+
+domain __Stan_math__binomial {
+
+	func __Stan__math__binomial_lpmf__T__int__int__real(x : Int, theta : Real) : Real =
+		ite(0 <= x && x <= 1,
+			ite(0 <= theta && theta <= 1,
+				ite(x == 0,
+					log(1-theta)
+				, // else x == 1
+					log(theta)
+				),
+				__ERROR),
+			__ERROR)
+ 
+}
+
+domain __Stan_math__normal {
+
+	func __Stan__math__normal_lpdf__T__real__real__real(x : Real, mu : Real, sigma : Real) : Real =
+		let(x_scaled, (x - mu) / sigma,
+		let(x_scaled_sq, x_scaled * x_scaled,
+		(0-0.5) * x_scaled_sq + __Stan__math__NEG_LOG_SQRT_TWO_PI() - log(sigma)))
+ 
+}
+
+domain __Stan_math__uniform {
+
+	func __Stan__math__uniform_lpdf__T__real__real__real(x : Real, lb : Real, ub : Real) : Real = 
+		ite(lb <= x && x <= ub,
+			0-log(ub - lb),
+			__Stan__math__LOG_ZERO)
+
+}
+
+
+
+
+
+
+
