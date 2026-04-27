@@ -1,0 +1,154 @@
+domain __Stan__model__indexing_index_uni {
+
+	func __Stan__model__index_uni__T__int(n : Int) : __Stan__model__indexing_index_uni 
+}
+
+domain __Stan__model__indexing_rvalue {
+
+	// 1D array[] int
+	func __Stan__model__rvalue__T__array___int__index_uni(arr : []Int, idx : __Stan__model__indexing_index_uni) : Int
+	axiom __Stan__model__rvalue__T__array___int__index_uni_def forall arr: []Int, idx: UInt @trigger(__Stan__model__rvalue__T__array___int__index_uni(arr, __Stan__model__index_uni__T__int(idx))). __Stan__model__rvalue__T__array___int__index_uni(arr, __Stan__model__index_uni__T__int(idx)) == select(arr, idx)
+
+	// 2D array[,] int
+	func __Stan__model__rvalue__T__array____int__index_uni(arr : [][]Int, idx : __Stan__model__indexing_index_uni) : []Int
+	axiom __Stan__model__rvalue__T__array____int__index_uni_def forall arr: [][]Int, idx: UInt @trigger(__Stan__model__rvalue__T__array____int__index_uni(arr, __Stan__model__index_uni__T__int(idx))). __Stan__model__rvalue__T__array____int__index_uni(arr, __Stan__model__index_uni__T__int(idx)) == select(arr, idx)
+}
+
+domain __Stan_math__operators {
+
+	func __Stan__math__logical_eq__T__int__int(l : Int, r : Int) : Bool = l == r
+	func __Stan__math__logical_gt__T__int__int(l : Int, r : Int) : Bool = l > r
+	func __Stan__math__logical_lt__T__int__int(l : Int, r : Int) : Bool = l < r
+}
+
+domain __List__constants {
+
+	func __List_Int__Constant(length: UInt, val: Int) : []Int
+	axiom __List_Int__Constant_len forall length: UInt, val: Int. len(__List_Int__Constant(length, val)) == length
+	axiom __List_Int__Constant_select forall length: UInt, val: Int, idx: UInt. (idx < length) ==> (select(__List_Int__Constant(length, val), idx) == val)
+
+	func __List_List_Int__Constant(length: UInt, val: []Int) : [][]Int
+	axiom __List_List_Int__Constant_len forall length: UInt, val: []Int. len(__List_List_Int__Constant(length, val)) == length
+	axiom __List_List_Int__Constant_select forall length: UInt, val: []Int, idx: UInt. (idx < length) ==> (select(__List_List_Int__Constant(length, val), idx) == val)
+
+	func __List_List_List_Int__Constant(length: UInt, val: [][]Int) : [][][]Int
+	axiom __List_List_List_Int__Constant_len forall length: UInt, val: [][]Int. len(__List_List_List_Int__Constant(length, val)) == length
+	axiom __List_List_List_Int__Constant_select forall length: UInt, val: [][]Int, idx: UInt. (idx < length) ==> (select(__List_List_List_Int__Constant(length, val), idx) == val)
+}
+
+
+proc model (M: Int, T: Int, y: [][]Int, s: []Int, C: Int) -> (omega: Real,
+                                                              p: Real)
+  
+  {
+    // --- BEGIN Transform Data ---
+    // (!!) NOT SUPPORTED (!!)
+    // --- END Transform Data ---
+    // current_statement__: 'examples/M0_mod.stan', line 11, column 2 to column 34
+    // Discretized Sampling (N=10): omega ~ uniform(PMinus__(30), 10)
+    var _fresh_sample_omega_sym1__: UInt = unif(0, 10)
+    var _fresh_sample_omega_sym2__: Real
+    cohavoc _fresh_sample_omega_sym2__
+    coassume ?(!(((((0 - 30)) + ((_fresh_sample_omega_sym1__) * (((10) - 
+                                                                    ((0 - 30))) / 
+                                                                   (10)))) <= 
+                    (_fresh_sample_omega_sym2__)) && ((_fresh_sample_omega_sym2__) <= 
+                                                        (((0 - 30)) + 
+                                                           (((_fresh_sample_omega_sym1__ + 1)) * 
+                                                              (((10) - 
+                                                                  ((0 - 30))) / 
+                                                                 (10)))))))
+    omega = _fresh_sample_omega_sym2__
+    // current_statement__: 'examples/M0_mod.stan', line 12, column 2 to column 27
+    // Discretized Sampling (N=10): p ~ uniform(0, 1)
+    var _fresh_sample_p_sym3__: UInt = unif(0, 10)
+    var _fresh_sample_p_sym4__: Real
+    cohavoc _fresh_sample_p_sym4__
+    coassume ?(!((((0) + ((_fresh_sample_p_sym3__) * (((1) - (0)) / (10)))) <= 
+                    (_fresh_sample_p_sym4__)) && ((_fresh_sample_p_sym4__) <= 
+                                                    ((0) + (((_fresh_sample_p_sym3__ + 1)) * 
+                                                              (((1) - (0)) / 
+                                                                 (10)))))))
+    p = _fresh_sample_p_sym4__
+    {
+      // current_statement__: 'examples/M0_mod.stan', line 19, column 2 to line 21, column 3
+      if (__Stan__math__logical_gt__T__int__int(__Stan__model__rvalue__T__array___int__index_uni(
+                                                  s,
+                                                  __Stan__model__index_uni__T__int(
+                                                    1)),
+                                                2) && __Stan__math__logical_eq__T__int__int(
+                                                        __Stan__model__rvalue__T__array___int__index_uni(
+                                                          __Stan__model__rvalue__T__array____int__index_uni(
+                                                            y,
+                                                            __Stan__model__index_uni__T__int(
+                                                              2)),
+                                                          __Stan__model__index_uni__T__int(
+                                                            0)),
+                                                        7)) {
+          // current_statement__: 'examples/M0_mod.stan', line 20, column 4 to column 43
+          p = (((
+                     
+                       ite(__Stan__math__logical_gt__T__int__int(__Stan__model__rvalue__T__array___int__index_uni(
+                                                                   __Stan__model__rvalue__T__array____int__index_uni(
+                                                                    y,
+                                                                    __Stan__model__index_uni__T__int(
+                                                                    2)),
+                                                                   __Stan__model__index_uni__T__int(
+                                                                    1)),
+                                                                 3),
+                           0.500000, 0.900000))))
+        }
+      else {
+          
+        }
+      var j: [][][]Int = __List_List_List_Int__Constant(3,
+                                                        __List_List_Int__Constant(
+                                                          4,
+                                                          __List_Int__Constant(
+                                                            10,
+                                                            (0 - 4611686018427387903))))
+      // current_statement__: 'examples/M0_mod.stan', line 23, column 2 to column 19
+      // assigning  j  in  j[1, 2, 3] = PMinus__(42);
+      j = store(j, __Stan__model__index_uni__T__int(1),
+                store(select(j, __Stan__model__index_uni__T__int(1)),
+                      __Stan__model__index_uni__T__int(2),
+                      store(select(select(j,
+                                          __Stan__model__index_uni__T__int(1)),
+                                   __Stan__model__index_uni__T__int(2)),
+                            __Stan__model__index_uni__T__int(3), (0 - 42))))
+      // current_statement__: 'examples/M0_mod.stan', line 25, column 2 to line 37, column 3
+      {
+        var i: Int = (0 - 3)
+        while i <= M {
+            // current_statement__: 'examples/M0_mod.stan', line 26, column 4 to line 36, column 5
+            if __Stan__math__logical_gt__T__int__int(__Stan__model__rvalue__T__array___int__index_uni(
+                                                       s,
+                                                       __Stan__model__index_uni__T__int(
+                                                         i)),
+                                                     0) {
+                // current_statement__: 'examples/M0_mod.stan', line 28, column 6 to column 71
+                p = (((select(
+                              1, omega) + select(
+                                            __Stan__model__rvalue__T__array___int__index_uni(
+                                              s,
+                                              __Stan__model__index_uni__T__int(
+                                                i)),
+                                            T, p))))
+              }
+            else {
+                // current_statement__: 'examples/M0_mod.stan', line 31, column 6 to line 35, column 30
+                p= ((__Stan__math__log_sum_exp__T__real__real((select(
+                                                                    1, omega) + 
+                                                                    select(
+                                                                    0, T, p)),
+                                                                    select(
+                                                                    0, omega))))
+              }
+            i = (i + 1)
+          }
+      }
+    }
+    // --- BEGIN Generated Quantities ---
+    // (!!) NOT SUPPORTED (!!)
+    // --- END Generated Quantities ---
+  }

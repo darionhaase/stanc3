@@ -1,3 +1,33 @@
+# Stan to HeyVL support
+
+This is a fork of stanc3 (see original readme below) which includes an additional backend that emits Caesar's HeyVL [https://www.caesarverifier.org].
+
+The new flag `--target-backend` allows to choose between the existing `cpp` and the new `heyvl` target.
+
+The implementation is based on the C++ translation: It takes the MIR and converts it to HeyVL, best-effort.
+
+Example output on a modified version of `BPA/Ch06/M0.stan` from the [Stan example models](https://github.com/stan-dev/example-models) can be produced with:
+```sh
+    stanc examples/M0_mod.stan -o examples/M0_mod.heyvl --target-backend heyvl
+```
+Then, libraries have been added manually as custom-defined domains.
+
+## Constraints
+Below are some of the main restrictions of the current translation:
+
+- The translations follows the idea of [Baudart et al., 2021](https://doi.org/10.1145/3453483.3454058) to translate Stan to generative probabilistic programming languages (like HeyVL).
+- Some Stan features are currently unsupported. The compiler might output them in an `<UNSUPPORTED>` block for easy debugging or throw an error.
+- HeyVL does not support continuous distributions, thus the translation performs discretizations through Riemann sums as in [Batz et al., 2025](https://doi.org/10.1145/3720429).
+    The flag `--heyvl-discretizations` can be used to configure the number of discretization intervals.
+- No user defined functions are translated.
+- Only the log-density computation is translated; no transformed data/generated quantities; no support for differentiation/jacobians/....
+- Loops have to be annotated with proof rules manually in the produced program. Similarly, any specifications for calls to library functions have to be added manually. Supporting annotations on the Stan program and simultaneously translating them to HeyVL is TBD.
+- Caesar does not support generics/overloading, so any used function is replaced by a call to a function which includes the parameter types in the function name (similar to monomorphization).
+- Compared to Stan, Caesar's standard library is very small. Calls to library functions (e.g. `stan::math`) are translated best-effort, but the corresponding implementations have to be provided manually.
+    A growing collection of supported functions can be found in `examples/libs`.
+
+---
+
 # A New Stan-to-C++ Compiler, stanc3
 
 This repo contains a new compiler for Stan, stanc3, written in OCaml.
